@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEMIFIVE AX 교육 종합 결과보고</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --navy:#13214A;--navy-2:#1C2D5E;--blue:#2F6BFF;--blue-soft:#E7EEFF;--steel:#4A5E96;--l1:#C9D5EF;
+  --bg:#FFFFFF;--surface:#F3F6FC;--surface-2:#EAF0FA;--ink:#0F1A38;--ink-soft:#4C5878;--ink-faint:#8791AB;
+  --line:#DCE3F0;--line-strong:#C3CDE2;--on-navy:#FFFFFF;--on-navy-soft:#AEBBDD;
+  --ok:#1C8A5A;--ok-soft:#E3F4EC;--warn:#B4541A;--warn-soft:#FBEDE3;
+  --s5:#13214A;--s4:#2F6BFF;--s3:#C9D5EF;--s2:#F0A06A;--s1:#B4541A;
+  --sans:'Pretendard Variable','Pretendard','Noto Sans KR',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --navy:#0D1838;--navy-2:#16244D;--blue:#5B8CFF;--blue-soft:#1A2A55;--steel:#6F82B8;--l1:#3A4C7E;
+  --bg:#0A1128;--surface:#111B3A;--surface-2:#162246;--ink:#E9EEFA;--ink-soft:#AAB5D3;--ink-faint:#7581A3;
+  --line:#22305A;--line-strong:#2F3F70;--on-navy-soft:#9DABD2;
+  --ok:#4CC58E;--ok-soft:#10301F;--warn:#F0A06A;--warn-soft:#3A2414;
+  --s5:#8FB0FF;--s4:#4A74E0;--s3:#3A4C7E;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono);letter-spacing:.04em}
+h1,h2,h3{margin:0;text-wrap:balance}
+/* header */
+.top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+.brand{font-weight:800;font-size:15px;letter-spacing:-.01em}
+.brand span{color:var(--ink-faint);font-weight:500;margin-left:8px}
+.tag{font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:5px 10px;border-radius:999px}
+/* hero */
+.hero{background:var(--navy);color:var(--on-navy);padding:64px 0 56px}
+.eyebrow{font-size:12px;color:var(--on-navy-soft);font-weight:600}
+.hero h1{font-size:clamp(28px,4.4vw,42px);line-height:1.25;font-weight:800;letter-spacing:-.02em;margin:14px 0 14px}
+.hero p{color:var(--on-navy-soft);max-width:640px;margin:0}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);border-radius:14px;overflow:hidden;margin-top:36px}
+.meta div{background:var(--navy-2);padding:16px 18px}
+.meta dt{font-size:12px;color:var(--on-navy-soft)}
+.meta dd{margin:4px 0 0;font-weight:700;font-size:15px}
+/* sections */
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--surface)}
+.step{font-size:12px;font-weight:700;color:var(--blue)}
+.sec-h{font-size:clamp(22px,3vw,28px);font-weight:800;letter-spacing:-.02em;margin:8px 0 8px}
+.sec-d{color:var(--ink-soft);margin:0 0 28px;max-width:720px}
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px 18px}
+.kpi .lab{font-size:13px;color:var(--ink-soft);font-weight:600}
+.kpi .val{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-top:8px;font-variant-numeric:tabular-nums}
+.kpi .val small{font-size:15px;font-weight:600;color:var(--ink-faint);margin-left:2px}
+.kpi .sub{font-size:12.5px;color:var(--ink-faint);margin-top:6px}
+.kpi.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.kpi.main .lab,.kpi.main .sub,.kpi.main .val small{color:rgba(255,255,255,.82)}
+/* summary */
+.findings{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.find{border-left:3px solid var(--blue);background:var(--bg);padding:16px 18px;border-radius:0 12px 12px 0;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.find b{display:block;font-size:15px;margin-bottom:4px}
+.find p{margin:0;color:var(--ink-soft);font-size:14px}
+/* charts */
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.q{margin-bottom:26px}.q:last-child{margin-bottom:0}
+.qh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.qh h3{font-size:15px;font-weight:700}
+.qh .score{font-weight:800;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.qh .score small{font-size:12px;color:var(--ink-faint);font-weight:600}
+.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;gap:2px}
+.bar span{display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;color:#fff;min-width:0;white-space:nowrap}
+.bar .c5{background:var(--s5)}.bar .c4{background:var(--s4)}.bar .c3{background:var(--s3);color:var(--ink)}.bar .c2{background:var(--s2)}.bar .c1{background:var(--s1)}
+.raw{display:grid;grid-template-columns:repeat(2,1fr);gap:0 28px;padding:6px 20px 20px;border-top:1px solid var(--line)}
+.raw h4{font-size:14px;margin:18px 0 8px}
+.raw ol{margin:0;padding-left:20px;font-size:13.5px;color:var(--ink-soft);display:grid;gap:4px}
+@media (max-width:860px){.raw{grid-template-columns:1fr}}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:9px;font-size:12.5px;color:var(--ink-soft)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.note{font-size:12.5px;color:var(--ink-faint);margin-top:14px}
+/* hbar list */
+.hl{display:grid;gap:10px}
+.hr{display:grid;grid-template-columns:150px 1fr 54px;align-items:center;gap:12px;font-size:14px}
+.hr .t{color:var(--ink-soft)}
+.hr .tr{height:22px;background:var(--surface-2);border-radius:6px;overflow:hidden}
+.hr .fl{height:100%;background:var(--blue);border-radius:6px}
+.hr .fl.n{background:var(--navy)}
+.hr .fl.w{background:var(--warn)}
+.hr .fl.g{background:var(--l1)}
+.hr .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+/* pre-post */
+.pp{display:grid;grid-template-columns:150px 1fr 1fr;gap:10px 14px;align-items:center;font-size:14px}
+.pp .hd{font-size:12px;font-weight:700;color:var(--ink-faint)}
+.pp .t{color:var(--ink-soft)}
+.cell{display:flex;align-items:center;gap:8px}
+.cell .tr{flex:1;height:22px;background:var(--surface-2);border-radius:6px;overflow:hidden}
+.cell .fl{height:100%;border-radius:6px}
+.cell b{width:34px;text-align:right;font-variant-numeric:tabular-nums}
+.pre .fl{background:var(--l1)}.post .fl{background:var(--blue)}
+.delta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.delta .big{font-size:28px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.delta .arr{color:var(--blue);font-weight:800}
+.delta p{margin:0;color:var(--ink-soft);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--surface-2);color:var(--ink);font-weight:600}
+.chip.up{background:var(--ok-soft);color:var(--ok)}
+/* themes */
+.themes{display:grid;gap:12px}
+.th{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.th:first-child{border-top:0;padding-top:0}
+.th .k{font-weight:700}
+.th .k small{display:block;font-weight:600;color:var(--blue);font-size:12.5px;margin-top:2px}
+.th ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.th li{color:var(--ink-soft);font-size:14px;padding-left:14px;position:relative}
+.th li:before{content:"";position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:50%;background:var(--line-strong)}
+/* implications */
+.imps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.imp{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}
+.imp .num{font-family:var(--mono);font-size:12px;color:var(--blue);font-weight:500}
+.imp h3{font-size:16px;font-weight:800;margin:6px 0 6px}
+.imp p{margin:0;font-size:14px;color:var(--ink-soft)}
+.imp .ev{margin-top:12px;font-size:12.5px;color:var(--ink-faint);padding-top:10px;border-top:1px dashed var(--line)}
+/* raw */
+details{border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+summary{cursor:pointer;padding:18px 20px;font-weight:700;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"펼치기";font-size:13px;color:var(--blue);font-weight:600}
+details[open] summary:after{content:"접기"}
+.tw{overflow-x:auto;border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:980px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--surface);color:var(--ink-soft);font-weight:700;white-space:nowrap}
+td.c{text-align:center;white-space:nowrap}
+footer{padding:28px 0;font-size:13px;color:var(--ink-faint);text-align:center}
+@media (max-width:860px){
+  .kpis{grid-template-columns:repeat(2,1fr)}.kpi.main{grid-column:1/-1}
+  .findings,.grid2,.imps{grid-template-columns:1fr}
+  .meta{grid-template-columns:repeat(2,1fr)}
+  .th{grid-template-columns:1fr;gap:8px}
+  .hr,.pp{grid-template-columns:110px 1fr 46px}
+  .pp{grid-template-columns:96px 1fr 1fr}
+}
+/* added for 종합 */
+.cmp{width:100%;border-collapse:collapse;font-size:14px;min-width:0}
+.cmp th,.cmp td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.cmp th{background:var(--surface);font-size:12.5px}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp td b{font-variant-numeric:tabular-nums}
+.cmp tr.tot td{background:var(--blue-soft);font-weight:700}
+.tw2{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mini{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
+.mini .lab{font-size:13px;color:var(--ink-soft);font-weight:700}
+.mini .big{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums}
+.mini .big .arr{color:var(--blue)}
+.mini .sub{font-size:12.5px;color:var(--ink-faint);margin-top:4px}
+.sbar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:12px;background:var(--surface-2)}
+.sbar i{display:block;height:100%}
+.gq{display:grid;grid-template-columns:170px 1fr;gap:8px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.gq:first-of-type{border-top:0;padding-top:0}
+.gq .t{font-weight:700;font-size:14px}
+.gq .t small{display:block;font-weight:600;color:var(--ink-faint);font-size:12px}
+.gbars{display:grid;gap:6px}
+.gb{display:grid;grid-template-columns:52px 1fr 64px;gap:10px;align-items:center;font-size:12.5px;color:var(--ink-soft)}
+.gb .tr{height:16px;background:var(--surface-2);border-radius:5px;overflow:hidden}
+.gb .fl{height:100%;border-radius:5px}
+.gb .v{text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.k1{background:var(--l1)}.k2{background:var(--steel)}.k3{background:var(--navy)}
+@media (prefers-color-scheme: dark){.k3{background:var(--s5)}}
+.alert{background:var(--warn-soft);border:1px solid transparent;border-radius:14px;padding:18px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.alert .big{font-size:24px;font-weight:800;color:var(--warn);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.alert p{margin:0;color:var(--ink);font-size:14px;flex:1;min-width:240px}
+.jobs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.job{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column}
+.job .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.job h3{font-size:15px;font-weight:800}
+.job .cnt{font-size:12px;color:var(--blue);font-weight:700;white-space:nowrap}
+.job ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.job li{font-size:13.5px;color:var(--ink-soft);padding-left:12px;position:relative}
+.job li:before{content:"";position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:var(--blue)}
+.job .out{margin-top:auto;padding-top:12px;font-size:12.5px;color:var(--ink-faint);border-top:1px dashed var(--line)}
+.job .out{margin-top:14px}
+.quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.qt{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.qt p{margin:0;font-size:14.5px;font-weight:600;color:var(--ink)}
+.qt span{display:block;margin-top:8px;font-size:12.5px;color:var(--ink-faint)}
+.msg{background:var(--navy);color:var(--on-navy);border-radius:18px;padding:30px 28px;margin-bottom:20px}
+.msg .eyebrow{color:var(--on-navy-soft)}
+.msg h3{font-size:clamp(20px,2.6vw,26px);font-weight:800;letter-spacing:-.02em;margin:10px 0 10px;line-height:1.35}
+.msg p{margin:0;color:var(--on-navy-soft);max-width:760px}
+.shift{display:grid;grid-template-columns:1fr 40px 1fr;gap:0;align-items:stretch;margin-top:22px}
+.shift div.c{background:var(--navy-2);border-radius:12px;padding:14px 16px;font-size:14px}
+.shift div.c b{display:block;font-size:12px;color:var(--on-navy-soft);font-weight:700;margin-bottom:4px}
+.shift .ar{display:flex;align-items:center;justify-content:center;color:var(--on-navy);font-weight:800;font-size:18px}
+.tracks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.trk{background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:4px 4px 14px 14px;padding:18px}
+.trk .num{font-family:var(--mono);font-size:12px;color:var(--blue)}
+.trk h3{font-size:16px;font-weight:800;margin:6px 0 4px}
+.trk .who{font-size:12.5px;color:var(--ink-faint);margin-bottom:10px}
+.trk ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.trk li{font-size:13.5px;color:var(--ink-soft);padding-left:12px;position:relative}
+.trk li:before{content:"";position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:var(--line-strong)}
+.trk .ev{margin-top:12px;font-size:12px;color:var(--ink-faint);padding-top:10px;border-top:1px dashed var(--line)}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:20px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.flow div{padding:18px;border-left:1px solid var(--line)}
+.flow div:first-child{border-left:0}
+.flow .s{font-family:var(--mono);font-size:12px;color:var(--blue)}
+.flow b{display:block;font-size:15px;margin:4px 0 4px}
+.flow p{margin:0;font-size:13px;color:var(--ink-soft)}
+.ul2{margin:0;padding-left:18px;color:var(--ink-soft);font-size:13.5px;display:grid;gap:6px}
+.subh{font-size:16px;font-weight:800;margin:36px 0 14px}
+@media (max-width:860px){
+  .trio,.quotes{grid-template-columns:1fr}
+  .jobs,.tracks,.flow{grid-template-columns:1fr 1fr}
+  .flow div:nth-child(3){border-left:0}
+  .flow div:nth-child(n+3){border-top:1px solid var(--line)}
+  .gq{grid-template-columns:1fr}
+  .shift{grid-template-columns:1fr;gap:8px}.shift .ar{transform:rotate(90deg)}
+}
+@media (max-width:560px){.jobs,.tracks,.flow{grid-template-columns:1fr}.flow div{border-left:0;border-top:1px solid var(--line)}.flow div:first-child{border-top:0}}
+
+.lnk{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:7px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;margin:2px 4px 2px 0}
+.lnk:hover{background:var(--blue);color:#fff}
+.lnk:after{content:"↗";font-weight:800}
+.out-t td{vertical-align:middle;white-space:normal}
+.out-t td:first-child{white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand">IGM 세계경영연구원<span>2026 SEMIFIVE AX 교육</span></div>
+  <div class="tag">종합 결과보고</div>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="eyebrow mono">FINAL REPORT | CLAUDE 기초 1, 2차수 &amp; 심화</div>
+  <h1>2026 SEMIFIVE AX 교육<br>종합 결과보고</h1>
+  <p>신청 시 사전설문과 차수별 사후설문을 함께 분석해, 교육 전후 AI 활용 수준이 얼마나 달라졌는지 정리했습니다. 이를 바탕으로 2027년 직무별 AI 교육 방향을 제안드립니다.</p>
+  <dl class="meta">
+    <div><dt>교육 기간</dt><dd>2026.11.4 ~ 11.25</dd></div>
+    <div><dt>운영 차수</dt><dd>기초 2개 차수, 심화 1개 차수</dd></div>
+    <div><dt>교육 인원</dt><dd>연인원 55명</dd></div>
+    <div><dt>사후설문 응답</dt><dd>47명 (85.5%)</dd></div>
+  </dl>
+</div></div>
+
+<section class="alt"><div class="wrap">
+  <div class="step mono">SUMMARY</div>
+  <h2 class="sec-h">한눈에 보는 결과</h2>
+  <p class="sec-d">세 차수 사후설문 47건을 합산했습니다. 교육 후 응답자 10명 중 9명 가까이가 'AI를 업무에 활용할 수 있다'고 답했습니다.</p>
+  <div class="kpis">
+    <div class="kpi main"><div class="lab">간단한 업무 이상 활용 가능</div><div class="val">87.2<small>%</small></div><div class="sub">교육 전 48.9% (23명) → 교육 후 41명</div></div>
+    <div class="kpi"><div class="lab">AI 활용 수준 향상</div><div class="val">55.3<small>%</small></div><div class="sub">47명 중 26명 한 단계 이상 상승</div></div>
+    <div class="kpi"><div class="lab">전반 만족도</div><div class="val">4.32<small>/5</small></div><div class="sub">만족 이상 85.1% (40명)</div></div>
+    <div class="kpi"><div class="lab">예상 업무시간 절감</div><div class="val">2.9<small>h/주</small></div><div class="sub">1인 평균, 응답자 합계 주 약 139시간</div></div>
+    <div class="kpi"><div class="lab">전사 확대 필요성</div><div class="val">78.7<small>%</small></div><div class="sub">필요 이상 37명, 4.00점</div></div>
+  </div>
+  <div class="findings">
+    <div class="find"><b>활용 수준이 한 단계 올라갔습니다</b><p>'기초 사용 이하' 응답이 24명에서 6명으로 줄고, '간단한 업무 이상 활용 가능'이 23명에서 41명으로 늘었습니다.</p></div>
+    <div class="find"><b>업무시간 절감 기대가 큽니다</b><p>응답자 23명(48.9%)이 주 3시간 이상 절감을 예상했습니다. 응답자 합계로는 주 약 139시간 규모입니다.</p></div>
+    <div class="find"><b>다음 단계는 직무별 교육입니다</b><p>주관식에서 직무, 도메인, 실무 과제를 다뤄 달라는 의견이 19건 나왔습니다. 2027년에는 직무별 AI 교육으로 현업 활용도를 더 높이고자 합니다.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="step mono">STEP 1</div>
+  <h2 class="sec-h">교육 운영 개요</h2>
+  <p class="sec-d">기초 과정은 'Skill로 일을 맡기는 법', 심화 과정은 '하네스 설계'를 주제로 차수별 7시간씩 진행했습니다. 모든 차수에서 개인 PC 실습과 결과물 공유를 함께 운영했습니다.</p>
+  <div class="tw2"><table class="cmp">
+    <thead><tr><th>차수</th><th>일시</th><th>교육 인원</th><th>사후설문 응답</th><th>전반 만족도</th></tr></thead>
+    <tbody>
+      <tr><td><b>Claude 기초 1차수</b></td><td>11.4(수)</td><td>15명</td><td>14명</td><td><b>4.71</b></td></tr>
+      <tr><td><b>Claude 기초 2차수</b></td><td>11.18(수)</td><td>21명</td><td>20명</td><td><b>4.20</b></td></tr>
+      <tr><td><b>Claude 심화</b></td><td>11.25(수)</td><td>19명</td><td>13명</td><td><b>4.08</b></td></tr>
+      <tr class="tot"><td>합계</td><td>3개 차수</td><td>연인원 55명</td><td>47명</td><td>4.32</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="step mono">STEP 2</div>
+  <h2 class="sec-h">교육 전 출발점: 신청 시 사전설문</h2>
+  <p class="sec-d">교육 신청 단계에서 신청자 40명에게 현재 업무와 AI 활용 경험을 물었습니다. 대부분 AI를 '대화 상대'로만 써 봤고, 업무를 맡기는 방식은 낯선 상태에서 출발했습니다.</p>
+  <div class="grid2">
+    <div class="card">
+      <div class="hl">
+        <div class="hr"><span class="t">'맡기는 방식' 경험 없음</span><div class="tr"><div class="fl w" style="width:65%"></div></div><span class="n">65.0%</span></div>
+        <div class="hr"><span class="t">Claude 사용 경험 없음</span><div class="tr"><div class="fl w" style="width:50%"></div></div><span class="n">50.0%</span></div>
+        <div class="hr"><span class="t">Claude 계정 신규 구매</span><div class="tr"><div class="fl" style="width:67.5%"></div></div><span class="n">67.5%</span></div>
+        <div class="hr"><span class="t">유료 AI 구독 없음</span><div class="tr"><div class="fl g" style="width:50%"></div></div><span class="n">50.0%</span></div>
+      </div>
+      <p class="note">'맡기는 방식'은 프로젝트 지침 설정, 재사용 Skill, 자동화 워크플로우, 멀티 에이전트, 예약 루프 활용을 말합니다. 40명 중 26명이 '아직 활용해 본 적 없음'을 골랐습니다. Claude 사용 경험은 해당 문항 응답자 24명 기준입니다.</p>
+    </div>
+    <div class="card">
+      <div class="qh"><h3>신청자 현재 업무 분포 (40명)</h3></div>
+      <div class="hl" style="margin-top:14px">
+        <div class="hr"><span class="t">설계, 구현, 개발</span><div class="tr"><div class="fl n" style="width:45%"></div></div><span class="n">18명</span></div>
+        <div class="hr"><span class="t">경영지원, 사업</span><div class="tr"><div class="fl" style="width:22.5%"></div></div><span class="n">9명</span></div>
+        <div class="hr"><span class="t">PM, 과제 관리</span><div class="tr"><div class="fl" style="width:20%"></div></div><span class="n">8명</span></div>
+        <div class="hr"><span class="t">검증, Test</span><div class="tr"><div class="fl" style="width:12.5%"></div></div><span class="n">5명</span></div>
+      </div>
+      <p class="note">신청서의 '현재 업무' 응답을 IGM이 4개 직군으로 묶었습니다. 설계 직군(Physical, RTL, PI/PD/DFT, Architecture 등) 외에도 PM, 재무, 영업, 인사, IT, 마케팅까지 직무가 넓게 분포했습니다.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="step mono">STEP 3</div>
+  <h2 class="sec-h">교육 전후 AI 업무 활용 수준 변화</h2>
+  <p class="sec-d">같은 응답자에게 교육 전(Q4)과 교육 후(Q5) 본인의 활용 수준을 물었습니다. 세 차수 47명을 합산한 결과입니다.</p>
+  <div class="card">
+    <div class="pp">
+      <span class="hd">활용 수준</span><span class="hd">교육 전 (Q4)</span><span class="hd">교육 후 (Q5)</span>
+      <span class="t">업무에 능숙하게 활용</span>
+      <div class="cell pre"><div class="tr"><div class="fl" style="width:2.1%"></div></div><b>1</b></div>
+      <div class="cell post"><div class="tr"><div class="fl" style="width:2.1%"></div></div><b>1</b></div>
+      <span class="t">다양한 업무에 활용 가능</span>
+      <div class="cell pre"><div class="tr"><div class="fl" style="width:21.3%"></div></div><b>10</b></div>
+      <div class="cell post"><div class="tr"><div class="fl" style="width:29.8%"></div></div><b>14</b></div>
+      <span class="t">간단한 업무에 활용 가능</span>
+      <div class="cell pre"><div class="tr"><div class="fl" style="width:25.5%"></div></div><b>12</b></div>
+      <div class="cell post"><div class="tr"><div class="fl" style="width:55.3%"></div></div><b>26</b></div>
+      <span class="t">기초적인 사용 수준</span>
+      <div class="cell pre"><div class="tr"><div class="fl" style="width:38.3%"></div></div><b>18</b></div>
+      <div class="cell post"><div class="tr"><div class="fl" style="width:10.6%"></div></div><b>5</b></div>
+      <span class="t">활용 경험 없음</span>
+      <div class="cell pre"><div class="tr"><div class="fl" style="width:12.8%"></div></div><b>6</b></div>
+      <div class="cell post"><div class="tr"><div class="fl" style="width:2.1%"></div></div><b>1</b></div>
+    </div>
+    <div class="delta">
+      <div class="big">23명 <span class="arr">→</span> 41명</div>
+      <p>간단한 업무 이상 활용 가능 인원 (48.9% → 87.2%)<br>기초 사용 이하 인원은 24명에서 6명으로 감소</p>
+    </div>
+    <div class="delta">
+      <div class="chips">
+        <span class="chip up">한 단계 이상 상승 26명</span>
+              </div>
+      <p style="margin-left:auto">기초 과정 34명 평균 2.47 → 3.12점 (4점 척도)</p>
+    </div>
+  </div>
+
+  <h3 class="subh">차수별 '간단한 업무 이상 활용 가능' 비율</h3>
+  <div class="trio">
+    <div class="mini"><div class="lab">기초 1차수 (14명)</div><div class="big">35.7% <span class="arr">→</span> 85.7%</div><div class="sub">5명 → 12명, '활용 경험 없음' 2명 → 1명</div>
+      <div class="sbar"><i class="k3" style="width:85.7%"></i></div></div>
+    <div class="mini"><div class="lab">기초 2차수 (20명)</div><div class="big">50.0% <span class="arr">→</span> 85.0%</div><div class="sub">10명 → 17명, '활용 경험 없음' 3명 → 0명</div>
+      <div class="sbar"><i class="k3" style="width:85%"></i></div></div>
+    <div class="mini"><div class="lab">심화 (13명)</div><div class="big">61.5% <span class="arr">→</span> 92.3%</div><div class="sub">8명 → 12명, 기초 사용 이하 5명 → 1명</div>
+      <div class="sbar"><i class="k3" style="width:92.3%"></i></div></div>
+  </div>
+  <p class="note">심화 설문은 '업무에 능숙하게 활용 가능' 단계를 더한 5단계로 물었고, 합산 시 최상위 단계로 반영했습니다.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="step mono">STEP 4</div>
+  <h2 class="sec-h">차수별 만족도와 기대 효과</h2>
+  <p class="sec-d">세 차수 모두 만족도와 추천 의향은 4점 안팎으로 높았습니다. 다만 업무 적용 가능성은 차수를 거듭하며 낮아졌습니다.</p>
+  <div class="grid2">
+    <div class="card">
+      <div class="legend" style="margin:0 0 16px"><span><i class="k1"></i>기초 1차수</span><span><i class="k2"></i>기초 2차수</span><span><i class="k3"></i>심화</span></div>
+      <div class="gq"><div class="t">Q1. 전반 만족도<small>합산 4.32</small></div><div class="gbars">
+        <div class="gb"><span>1차수</span><div class="tr"><div class="fl k1" style="width:94.2%"></div></div><span class="v">4.71</span></div>
+        <div class="gb"><span>2차수</span><div class="tr"><div class="fl k2" style="width:84%"></div></div><span class="v">4.20</span></div>
+        <div class="gb"><span>심화</span><div class="tr"><div class="fl k3" style="width:81.6%"></div></div><span class="v">4.08</span></div></div></div>
+      <div class="gq"><div class="t">Q3. 타 직원 추천 의향<small>합산 4.02</small></div><div class="gbars">
+        <div class="gb"><span>1차수</span><div class="tr"><div class="fl k1" style="width:85.8%"></div></div><span class="v">4.29</span></div>
+        <div class="gb"><span>2차수</span><div class="tr"><div class="fl k2" style="width:80%"></div></div><span class="v">4.00</span></div>
+        <div class="gb"><span>심화</span><div class="tr"><div class="fl k3" style="width:75.4%"></div></div><span class="v">3.77</span></div></div></div>
+      <div class="gq"><div class="t">Q6. 업무 적용 가능성<small>합산 3.66</small></div><div class="gbars">
+        <div class="gb"><span>1차수</span><div class="tr"><div class="fl k1" style="width:81.4%"></div></div><span class="v">4.07</span></div>
+        <div class="gb"><span>2차수</span><div class="tr"><div class="fl k2" style="width:72%"></div></div><span class="v">3.60</span></div>
+        <div class="gb"><span>심화</span><div class="tr"><div class="fl k3" style="width:66.2%"></div></div><span class="v">3.31</span></div></div></div>
+      <div class="gq"><div class="t">Q8. 전사 확대 필요성<small>합산 4.00</small></div><div class="gbars">
+        <div class="gb"><span>1차수</span><div class="tr"><div class="fl k1" style="width:82.8%"></div></div><span class="v">4.14</span></div>
+        <div class="gb"><span>2차수</span><div class="tr"><div class="fl k2" style="width:79%"></div></div><span class="v">3.95</span></div>
+        <div class="gb"><span>심화</span><div class="tr"><div class="fl k3" style="width:78.4%"></div></div><span class="v">3.92</span></div></div></div>
+    </div>
+    <div class="card">
+      <div class="q">
+        <div class="qh"><h3>Q7. 주당 예상 업무시간 절감 (47명)</h3><div class="score">평균 2.9h</div></div>
+        <div class="hl">
+          <div class="hr"><span class="t">절감 효과 없음</span><div class="tr"><div class="fl g" style="width:4.3%"></div></div><span class="n">2명</span></div>
+          <div class="hr"><span class="t">1시간 미만</span><div class="tr"><div class="fl g" style="width:10.6%"></div></div><span class="n">5명</span></div>
+          <div class="hr"><span class="t">1~3시간</span><div class="tr"><div class="fl" style="width:36.2%"></div></div><span class="n">17명</span></div>
+          <div class="hr"><span class="t">3~5시간</span><div class="tr"><div class="fl" style="width:27.7%"></div></div><span class="n">13명</span></div>
+          <div class="hr"><span class="t">5시간 이상</span><div class="tr"><div class="fl n" style="width:21.3%"></div></div><span class="n">10명</span></div>
+        </div>
+        <p class="note">구간 중간값(0h, 0.5h, 2h, 4h)과 5시간 이상은 5h로 보수적으로 환산했습니다. 주 3시간 이상 절감을 예상한 응답이 23명(48.9%)입니다.</p>
+      </div>
+      <div class="q">
+        <div class="qh"><h3>Q2. 교육 내용 난이도</h3><div class="score">적절 78.7%</div></div>
+        <div class="bar"><span class="c3" style="width:8.5%">4</span><span class="c4" style="width:78.7%">적절함 37명</span><span class="c2" style="width:12.8%">6</span></div>
+        <div class="legend"><span><i style="background:var(--s3)"></i>쉬움 8.5%</span><span><i style="background:var(--s4)"></i>적절함 78.7%</span><span><i style="background:var(--s2)"></i>어려움 12.8%</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="step mono">STEP 5</div>
+  <h2 class="sec-h">같은 교육, 직무마다 다른 활용 목표</h2>
+  <p class="sec-d">참여자들이 AI로 해결하고 싶은 업무는 직무마다 뚜렷하게 달랐습니다. 이 차이가 2027년 직무별 교육의 출발점입니다.</p>
+
+  <h3 class="subh">직군별로 적용하고 싶은 업무 (사후설문 Q6-1, 신청서, 패들렛 결과물 기준)</h3>
+  <div class="jobs">
+    <div class="job"><div class="hd"><h3>설계, 구현, 개발</h3><span class="cnt">신청 18명</span></div>
+      <ul><li>설계 Flow 자동화</li><li>설계 data, PPA 분석</li><li>Architecture 분석과 평가</li><li>SoC 설계 자동화, 단일 IP spec to GDS</li></ul>
+      <div class="out">필요 환경: 리눅스, 터미널, tcl/python 스크립트</div></div>
+    <div class="job"><div class="hd"><h3>검증, Test</h3><span class="cnt">신청 5명</span></div>
+      <ul><li>test 결과 분석, SLT 결과 review</li><li>회귀 시뮬레이션 log 취합</li><li>기초 debugging 위임</li><li>verification 자동화, mass data 처리</li></ul>
+      <div class="out">필요 환경: 대용량 로그, 검증 리포트 양식</div></div>
+    <div class="job"><div class="hd"><h3>PM, 과제 관리</h3><span class="cnt">신청 8명</span></div>
+      <ul><li>팀원 주간보고 취합과 정리</li><li>Daily 이메일 분석, Action Item Tracking</li><li>Project 현황, 일정 지연 항목 관리</li><li>회의록 작성 (패들렛 Skill 결과물)</li></ul>
+      <div class="out">필요 환경: 메일, Teams, Jira, Confluence 연동</div></div>
+    <div class="job"><div class="hd"><h3>경영지원, 사업</h3><span class="cnt">신청 9명</span></div>
+      <ul><li>재무 공시 업무 스케줄 관리 (패들렛)</li><li>파운드리 PPA 비교, 시장 조사 (영업)</li><li>홈페이지 시안, 홍보 콘텐츠 (마케팅)</li><li>근태 데이터 리포트 (IT, 인사)</li></ul>
+      <div class="out">필요 환경: 엑셀, 문서, 웹 자료 수집</div></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="step mono">NEXT | 2027</div>
+  <h2 class="sec-h">2027년 제안: 직무별 AI 교육으로 현업 활용도 높이기</h2>
+  <p class="sec-d">2026년 교육으로 전사 공통의 AI 활용 기반은 마련되었습니다.<br>2027년에는 직무별로 교육을 나눠, 배운 것을 바로 내 업무에 쓰는 단계로 넘어가고자 합니다.</p>
+
+  <div class="msg">
+    <div class="eyebrow mono">KEY MESSAGE</div>
+    <h3>다음은 각자의 업무에 AI를 붙이는 일입니다.</h3>
+    <p>교육 후 87.2%가 AI를 업무에 활용할 수 있다고 답했습니다.<br>2027년에는 직무별 실제 업무를 과제로 다뤄, 배운 것이 현업에서 바로 쓰이도록 하겠습니다.</p>
+    <div class="shift">
+      <div class="c"><b>2026 | 전사 공통</b>평균 수준 기준의 동일 커리큘럼, 가상 예제 중심 실습, AI 활용 기반 마련</div>
+      <div class="ar">→</div>
+      <div class="c"><b>2027 | 직무별 맞춤</b>직군별 트랙과 실무 과제 중심 실습, 교육 후 현업 적용까지 관리</div>
+    </div>
+  </div>
+  <div class="imps" style="margin-top:16px">
+    <div class="imp"><div class="num">01 | 2026 운영에서 이어갈 점</div><h3>실습 중심 구성과 결과물 공유</h3><p>세 차수 모두 '실습 중심 구성'이 좋았던 점으로 꼽혔습니다. 패들렛 결과물 공유 방식은 직무 트랙에서도 유지해, 같은 직군 동료의 결과물을 바로 참고할 수 있게 하겠습니다.</p><div class="ev">근거: 좋았던 점 중 실습 관련 의견 기초 1차수 4건, 2차수 8건, 심화 3건</div></div>
+    <div class="imp"><div class="num">02 | 2027에 보완할 점</div><h3>트랙별 실습 시간과 지원 확보</h3><p>진도 속도와 실습 지원에 대한 의견이 있었습니다. 직무 트랙마다 실습 보조 인력을 두고, 트랙별 결과물 예시와 사전 환경 세팅을 미리 준비해 실습 시간을 충분히 확보하겠습니다.</p><div class="ev">근거: 기초 2차수 시간 부족, 빠른 진도 의견 8건, 실습 보조 인력 요청</div></div>
+  </div>
+</div></section>
+
+
+<section><div class="wrap">
+  <div class="step mono">OUTPUT</div>
+  <h2 class="sec-h">SEMIFIVE AX 교육 아웃풋</h2>
+  <p class="sec-d" style="max-width:none">차수별 강의안과 실습 결과물을 모았습니다.<br>교육이 끝난 뒤에도 계속 열려 있으니, 동료들의 결과물을 참고하며 꾸준히 복습하고 업무에 적용해 보세요.</p>
+  <div class="tw2"><table class="cmp out-t">
+    <thead><tr><th>차수</th><th style="text-align:left">주요 결과물</th><th>강의안</th><th>결과물 (패들렛)</th></tr></thead>
+    <tbody>
+      <tr><td><b>Claude 기초 1차수</b><br><span style="color:var(--ink-faint);font-size:12.5px">11.4(수)</span></td><td style="text-align:left">업무 Skill 5건<br><span style="color:var(--ink-faint);font-size:12.5px">회의록, 파운드리 PPA 비교, 재무 공시 스케줄, 홈페이지 시안</span></td>
+        <td><a class="lnk" href="https://deck.vibelabs.kr/c/igm/semifive-claude-basic/#s-1" target="_blank" rel="noopener">Claude 기초</a></td>
+        <td><a class="lnk" href="https://padlet.com/igm2023/igm-_ax-1-_11-4-s0253iursyl4uu7x4teq" target="_blank" rel="noopener">1차수 패들렛</a></td></tr>
+      <tr><td><b>Claude 기초 2차수</b><br><span style="color:var(--ink-faint);font-size:12.5px">11.18(수)</span></td><td style="text-align:left">칸반보드 6건, 대시보드 6건<br><span style="color:var(--ink-faint);font-size:12.5px">과제 현황 관리, 업무 자동화</span></td>
+        <td><a class="lnk" href="https://class.vibelabs.kr/c/igm/semifive-claude-basic/" target="_blank" rel="noopener">Claude 기초</a><a class="lnk" href="https://class.vibelabs.kr/c/semifive/semifive-codex-basic/" target="_blank" rel="noopener">업무 자동화</a></td>
+        <td><a class="lnk" href="https://padlet.com/igm2023/igm-_ax-2-_11-18-s025jfl230bb6l4g7gvt" target="_blank" rel="noopener">2차수 패들렛</a></td></tr>
+      <tr><td><b>Claude 심화</b><br><span style="color:var(--ink-faint);font-size:12.5px">11.25(수)</span></td><td style="text-align:left">하네스 실습 결과물 6건<br><span style="color:var(--ink-faint);font-size:12.5px">AI에게 맡기고 검증하는 하네스 설계</span></td>
+        <td><a class="lnk" href="https://class.vibelabs.kr/c/semifive/semifive-claude-advanced-2/" target="_blank" rel="noopener">Claude 심화</a></td>
+        <td><a class="lnk" href="https://padlet.com/igm2023/igm-_ax-11-25-s025q9u63ve0rspo1et2" target="_blank" rel="noopener">심화 패들렛</a></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">교육 과정 안내와 커리큘럼은 신청 페이지에서 확인하실 수 있습니다. <a class="lnk" href="https://idyllic-biscochitos-2ee2f8.netlify.app/" target="_blank" rel="noopener">2026 SEMIFIVE AX 교육 안내</a></p>
+</div></section>
+
+<footer>2026 SEMIFIVE AX 교육 | 운영 IGM 세계경영연구원</footer>
+
+</body>
+</html>
